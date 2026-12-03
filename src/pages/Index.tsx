@@ -6,6 +6,8 @@ import { CohortApplication } from "@/components/landing/CohortApplication";
 import { ArrowRight, BookOpen, CalendarDays, ClipboardList, LineChart, ShieldCheck, Dumbbell, Mail } from "lucide-react";
 import { COHORT_OPENING_BADGE, COHORT_OPENING_NOTE, JOURNAL_REWARD, PREVIEW_EMAIL_LINK } from "@/components/landing/betaOffer";
 import { PublicSafety } from "@/components/landing/PublicSafety";
+import { BetaCapacityNote } from "@/components/landing/BetaCapacityNote";
+import { useBetaCapacity } from "@/hooks/useBetaCapacity";
 
 const PHASES = [
   { icon: ClipboardList, title: "Get a clear picture of your headaches", when: "Week 1 · Phase 1", text: "Answer questions about your headaches and the everyday activities you want to get back to. This gives you a starting point to measure your progress." },
@@ -14,12 +16,15 @@ const PHASES = [
   { icon: Dumbbell, title: "Keep the routine that works for you", when: "Ongoing · Phase 4", text: "Choose exercises for your own maintenance routine, record your sessions in a diary and plan your return to activity." },
 ];
 
-const Index = () => (
+const Index = () => {
+  const capacity = useBetaCapacity();
+
+  return (
   <div className="min-h-screen bg-background">
     <MainHeader />
     <main className="pt-16">
       <section className="container mx-auto px-4 py-6 md:py-12 text-center max-w-3xl">
-        <p className="text-sm font-semibold text-primary mb-3">Free beta participation · {COHORT_OPENING_BADGE}</p>
+        <p className="text-sm font-semibold text-primary mb-3">Free beta participation · {capacity.isFull ? `All ${capacity.limit} places are taken` : COHORT_OPENING_BADGE}</p>
         <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Recover from Headache, Reclaim Your Life!</h1>
         <p className="text-lg text-muted-foreground mb-4">A free, clinician-designed program to rebuild everyday confidence through movement and self-management — alongside your medical care.</p>
         <p className="text-sm text-muted-foreground mb-6">For people with diagnosed migraine, tension-type, cluster, neck-related or jaw-related headache.</p>
@@ -107,7 +112,8 @@ const Index = () => (
         <div className="container mx-auto px-4 max-w-xl">
           <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-2">Apply for the free beta</h2>
           <p className="text-center text-muted-foreground mb-2">Free participation. Three quick steps — about one minute. Applications are reviewed before access is offered.</p>
-          <p className="text-center text-sm text-muted-foreground mb-8">{COHORT_OPENING_NOTE}</p>
+          <p className="text-center text-sm text-muted-foreground mb-3">{COHORT_OPENING_NOTE}</p>
+          <BetaCapacityNote />
           <div className="bg-card rounded-lg border border-border p-5 sm:p-6">
             <CohortApplication />
           </div>
@@ -119,6 +125,7 @@ const Index = () => (
     </main>
     <Footer />
   </div>
-);
+  );
+};
 
 export default Index;

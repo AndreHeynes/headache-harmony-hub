@@ -8,5 +8,6 @@
 - [x] Clinician photo — omitted at the user's request; section remains text-only.
 - [x] Testimonial or pilot evidence — omitted; no approved evidence is available.
 - [x] Cohort start date — confirmed open on a continuous basis; no fixed start date.
-- [ ] Cohort capacity — awaiting confirmed place count.
+- [x] Cohort capacity — limit of 70 participants; no waitlist (none exists).
+- [x] Enforce the 70-participant cap in the database and show places filled on the public pages.
 - [ ] Undiagnosed visitor waitlist — awaiting destination.

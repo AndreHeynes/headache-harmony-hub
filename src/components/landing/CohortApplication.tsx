@@ -6,9 +6,11 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-import { CheckCircle, Loader2 } from "lucide-react";
+import { CheckCircle, Loader2, Mail } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { useBetaCapacity } from "@/hooks/useBetaCapacity";
+import { BETA_PARTICIPANT_LIMIT, PREVIEW_EMAIL_LINK } from "@/components/landing/betaOffer";
 
 const DIAGNOSES = [
   { id: "primary", label: "Yes — Primary headache (Migraine, Tension-Type, Cluster)" },
@@ -27,6 +29,7 @@ export const CohortApplication = () => {
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
   const { toast } = useToast();
+  const capacity = useBetaCapacity();
   const containerRef = useRef<HTMLDivElement>(null);
   const firstRender = useRef(true);
 
@@ -42,7 +45,7 @@ export const CohortApplication = () => {
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 
   const submit = async () => {
-    if (name.trim().length < 2 || !emailOk || !agree || !["primary", "cervicogenic"].includes(diagnosis)) return;
+    if (name.trim().length < 2 || !emailOk || !agree || capacity.isFull || !["primary", "cervicogenic"].includes(diagnosis)) return;
     setBusy(true);
     try {
     const { error } = await supabase.from("beta_signups").insert({
@@ -77,6 +80,20 @@ export const CohortApplication = () => {
         <CheckCircle className="h-14 w-14 text-primary mx-auto mb-4" />
         <h3 className="text-2xl font-semibold text-foreground mb-2">Application received</h3>
         <p className="text-muted-foreground">Thank you, {name.trim().split(" ")[0]}. Your application will be reviewed. If accepted, we'll email your personal access link — usually within a few days.</p>
+      </div>
+    );
+  }
+
+  if (capacity.isFull) {
+    return (
+      <div ref={containerRef} className="text-center py-10 scroll-mt-24" role="status">
+        <h3 className="text-2xl font-semibold text-foreground mb-2">The beta is full</h3>
+        <p className="text-muted-foreground mb-4">All {BETA_PARTICIPANT_LIMIT} places are taken. Thank you for your interest — you're welcome to apply again if a place becomes available.</p>
+        <p className="text-muted-foreground mb-5">In the meantime, the My Headache Experience Journal App can help you record symptoms and prepare for your next appointment.</p>
+        <div className="flex flex-col gap-2">
+          <Button variant="outline" asChild><a href="https://headacherecovery.org">Explore the Headache Journal</a></Button>
+          <Button variant="ghost" asChild><a href={PREVIEW_EMAIL_LINK}><Mail className="h-4 w-4 mr-2" />Email me the link for later</a></Button>
+        </div>
       </div>
     );
   }
