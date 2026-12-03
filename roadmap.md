@@ -5,7 +5,7 @@
 - [x] Standalone application, goals-first steps, diagnosis support, privacy and email-for-later option.
 - [x] Verify desktop/mobile layout and application flow; real test submission saved, checked and removed.
 - [x] Clinician attribution — no name displayed; approved credential: MPhsyio.
-- [ ] Clinician photo — awaiting user-supplied approved photo.
-- [ ] Testimonial or pilot evidence — awaiting approved evidence.
+- [x] Clinician photo — omitted at the user's request; section remains text-only.
+- [x] Testimonial or pilot evidence — omitted; no approved evidence is available.
 - [ ] Cohort start date and capacity — awaiting confirmed details.
 - [ ] Undiagnosed visitor waitlist — awaiting destination.
