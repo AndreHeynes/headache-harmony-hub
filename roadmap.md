@@ -7,5 +7,6 @@
 - [x] Clinician attribution — no name displayed; approved credential: MPhsyio.
 - [x] Clinician photo — omitted at the user's request; section remains text-only.
 - [x] Testimonial or pilot evidence — omitted; no approved evidence is available.
-- [ ] Cohort start date and capacity — awaiting confirmed details.
+- [x] Cohort start date — confirmed open on a continuous basis; no fixed start date.
+- [ ] Cohort capacity — awaiting confirmed place count.
 - [ ] Undiagnosed visitor waitlist — awaiting destination.

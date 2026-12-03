@@ -76,7 +76,7 @@ export const CohortApplication = () => {
       <div ref={containerRef} className="text-center py-10 scroll-mt-24" role="status">
         <CheckCircle className="h-14 w-14 text-primary mx-auto mb-4" />
         <h3 className="text-2xl font-semibold text-foreground mb-2">Application received</h3>
-        <p className="text-muted-foreground">Thank you, {name.trim().split(" ")[0]}. Your application will be reviewed. If accepted, we'll email your personal access link when your cohort opens.</p>
+        <p className="text-muted-foreground">Thank you, {name.trim().split(" ")[0]}. Your application will be reviewed. If accepted, we'll email your personal access link — usually within a few days.</p>
       </div>
     );
   }

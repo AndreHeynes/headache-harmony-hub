@@ -1,7 +1,7 @@
 import MainHeader from "@/components/layout/MainHeader";
 import Footer from "@/components/layout/Footer";
 import { CohortApplication } from "@/components/landing/CohortApplication";
-import { JOURNAL_REWARD, PREVIEW_EMAIL_LINK } from "@/components/landing/betaOffer";
+import { COHORT_OPENING_NOTE, JOURNAL_REWARD, PREVIEW_EMAIL_LINK } from "@/components/landing/betaOffer";
 import { PublicSafety } from "@/components/landing/PublicSafety";
 import { Button } from "@/components/ui/button";
 import { Mail } from "lucide-react";
@@ -16,6 +16,7 @@ const Apply = () => (
         <p className="font-semibold text-foreground">Free beta participation · 12 weeks</p>
         <p className="text-muted-foreground">About 20 minutes a day, with a short weekly check-in and feedback after each phase.</p>
         <p className="text-sm text-foreground">{JOURNAL_REWARD}</p>
+        <p className="text-xs text-muted-foreground">{COHORT_OPENING_NOTE}</p>
       </div>
       <div className="bg-card rounded-lg border border-border p-5 sm:p-6"><CohortApplication /></div>
       <div className="text-center mt-6">

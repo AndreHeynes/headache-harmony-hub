@@ -96,7 +96,7 @@ export const BetaSignupForm = ({ onSuccess }: BetaSignupFormProps) => {
       
       toast({
         title: "Welcome to the Beta Program!",
-        description: "We'll notify you when beta testing begins.",
+        description: "We'll email you as soon as your application is reviewed.",
       });
 
       onSuccess?.();
@@ -118,7 +118,7 @@ export const BetaSignupForm = ({ onSuccess }: BetaSignupFormProps) => {
         <CheckCircle className="h-16 w-16 text-green-500 mx-auto mb-4" />
         <h3 className="text-xl font-semibold mb-2">You're In!</h3>
         <p className="text-muted-foreground">
-          We'll notify you when beta testing begins. Check your email for updates.
+          We'll email you as soon as your application is reviewed. Check your email for updates.
         </p>
       </div>
     );
