@@ -26,11 +26,11 @@ const MainHeader: React.FC = () => {
             alt="Recover From Headache Logo" 
             className="w-8 h-8"
           />
-          <span className="text-xl text-foreground">Recover & Reclaim</span>
+          <Link to="/" className="text-base sm:text-xl text-foreground">Recover & Reclaim</Link>
         </div>
         
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex space-x-6">
+        <nav aria-label="Main navigation" className="hidden md:flex items-center space-x-6">
           {navLinks.map((link) => (
             <Link 
               key={link.path}
@@ -40,9 +40,12 @@ const MainHeader: React.FC = () => {
               {link.label}
             </Link>
           ))}
+          <Button asChild size="sm"><Link to="/apply">Apply — free</Link></Button>
         </nav>
         
         {/* Mobile Menu Button */}
+        <div className="flex items-center gap-1 md:hidden">
+        <Button asChild size="sm"><Link to="/apply" onClick={() => setIsMobileMenuOpen(false)}>Apply</Link></Button>
         <Button
           variant="ghost"
           size="icon"
@@ -57,11 +60,12 @@ const MainHeader: React.FC = () => {
             <Menu className="h-6 w-6" aria-hidden="true" />
           )}
         </Button>
+        </div>
       </div>
       
       {/* Mobile Navigation */}
       {isMobileMenuOpen && (
-        <nav className="md:hidden border-t border-border bg-background">
+        <nav aria-label="Mobile navigation" className="md:hidden border-t border-border bg-background">
           <div className="container mx-auto px-4 py-4 flex flex-col space-y-4">
             {navLinks.map((link) => (
               <Link 

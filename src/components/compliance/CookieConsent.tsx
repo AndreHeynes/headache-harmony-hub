@@ -55,15 +55,29 @@ export const CookieConsent = () => {
     });
   };
 
-  const resetConsent = () => {
-    localStorage.removeItem("cookie-consent");
-    localStorage.removeItem("cookie-consent-date");
-    setOpen(true);
+  const rejectOptional = () => {
+    const necessaryOnly = { necessary: true, analytics: false, marketing: false, personalizedContent: false };
+    setPreferences(necessaryOnly);
+    saveConsent(necessaryOnly);
+    setOpen(false);
+    setShowAdvanced(false);
   };
 
   return (
     <>
-      <Dialog open={open} onOpenChange={setOpen}>
+      {open && !showAdvanced && (
+        <section aria-label="Cookie preferences" className="fixed bottom-0 inset-x-0 z-50 border-t border-border bg-background shadow-lg">
+          <div className="container mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center gap-3">
+            <p className="text-sm text-muted-foreground flex-1">Necessary cookies keep this site working. Optional cookies are your choice. <Link to="/policy" className="text-primary underline">Privacy policy</Link></p>
+            <div className="flex flex-wrap gap-2 shrink-0">
+              <Button size="sm" variant="outline" onClick={rejectOptional}>Necessary only</Button>
+              <Button size="sm" variant="outline" onClick={() => setShowAdvanced(true)}>Settings</Button>
+              <Button size="sm" onClick={handleAcceptAll}>Accept all</Button>
+            </div>
+          </div>
+        </section>
+      )}
+      <Dialog open={open && showAdvanced} onOpenChange={(value) => { if (!value) setShowAdvanced(false); }}>
         <DialogContent className="sm:max-w-[500px]">
           <DialogHeader>
             <DialogTitle>Cookie Preferences</DialogTitle>
@@ -161,12 +175,14 @@ export const CookieConsent = () => {
 
       {/* Floating "Manage Cookies" button - only visible when consent has been given */}
       {!open && (
-        <button 
-          onClick={resetConsent}
-          className="fixed bottom-4 left-4 bg-foreground text-background text-xs px-3 py-1 rounded-full opacity-50 hover:opacity-100 transition-opacity"
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={() => { setOpen(true); setShowAdvanced(true); }}
+          className="m-4 text-xs"
         >
           Manage Cookies
-        </button>
+        </Button>
       )}
     </>
   );

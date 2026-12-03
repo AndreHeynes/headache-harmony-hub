@@ -1,3 +1,4 @@
+import { JOURNAL_REWARD } from "@/components/landing/betaOffer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { BetaSignupForm } from "@/components/beta/BetaSignupForm";
 import { FlaskConical, Gift } from "lucide-react";
@@ -37,7 +38,7 @@ const BetaSignup = () => {
               <div>
                 <p className="font-medium text-green-800">Beta Tester Incentive</p>
                 <p className="text-sm text-green-700">
-                  Premium access to the My Headache Experience Journal App is free for 1 month after completion of the beta.
+                  {JOURNAL_REWARD}
                 </p>
               </div>
             </div>
