@@ -6,6 +6,7 @@ import { SharedHeader } from "@/components/SharedHeader";
 import { BetaFeedbackForm } from "@/components/BetaFeedbackForm";
 import ConnectionStatusIndicator from "@/components/ConnectionStatusIndicator";
 import Index from "@/pages/Index";
+import Apply from "@/pages/Apply";
 import SignIn from "@/pages/SignIn";
 import Register from "@/pages/Register";
 import Dashboard from "@/pages/Dashboard";
@@ -36,7 +37,8 @@ import { useDataMigration } from "@/hooks/useDataMigration";
 import PhaseGuard from "@/components/compliance/PhaseGuard";
 
 // Pages that have their own header
-const PAGES_WITH_OWN_HEADER = ['/'];
+const PAGES_WITH_OWN_HEADER = ['/', '/apply'];
+const PUBLIC_PATHS = ['/', '/apply', '/about', '/support', '/story', '/learn-more', '/sign-in', '/register', '/policy', '/not-diagnosed'];
 
 function AppContent() {
   const location = useLocation();
@@ -44,13 +46,15 @@ function AppContent() {
   
   // Run data migration for authenticated users
   useDataMigration();
+  const isPublic = PUBLIC_PATHS.includes(location.pathname);
 
-  return (
+  const content = (
     <div className="min-h-screen bg-background">
       {showSharedHeader && <SharedHeader title="Recovery Program" />}
       <Routes>
         {/* Public routes */}
         <Route path="/" element={<Index />} />
+        <Route path="/apply" element={<Apply />} />
         <Route path="/about" element={<About />} />
         <Route path="/support" element={<Support />} />
         <Route path="/story" element={<Story />} />
@@ -145,25 +149,28 @@ function AppContent() {
 
       {/* Global compliance components */}
       <CookieConsent />
-      <AgeVerification />
-      <MedicalDisclaimer />
-      <DiagnosisAttestation />
+      {!isPublic && (
+        <>
+          <AgeVerification />
+          <MedicalDisclaimer />
+          <DiagnosisAttestation />
+          <BetaFeedbackForm />
+        </>
+      )}
       <Toaster />
-      
-      {/* Beta feedback form for authenticated users */}
-      <BetaFeedbackForm />
     </div>
   );
+
+  if (isPublic) return content;
+  return <BetaAccessGate signupUrl="/apply">{content}</BetaAccessGate>;
 }
 
 function App() {
   return (
     <BetaSessionProvider>
-      <BetaAccessGate signupUrl="https://headacherecovery.org">
-        <Router>
-          <AppContent />
-        </Router>
-      </BetaAccessGate>
+      <Router>
+        <AppContent />
+      </Router>
     </BetaSessionProvider>
   );
 }

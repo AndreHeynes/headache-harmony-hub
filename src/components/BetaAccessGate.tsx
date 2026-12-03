@@ -55,7 +55,7 @@ export function BetaAccessGate({
                 : "Don't have access yet? Sign up for the beta program:"}
             </p>
             <Button asChild>
-              <a href={signupUrl} target="_blank" rel="noopener noreferrer">
+              <a href={signupUrl}>
                 {isExpired ? 'Request New Access' : 'Join Beta Program'}
               </a>
             </Button>
