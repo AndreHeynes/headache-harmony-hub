@@ -74,7 +74,7 @@ const Index = () => (
               ["About 20 min a day", "Short morning and evening sessions"],
               ["12 structured weeks", "With review days built in every week"],
               ["Free during beta", "Full access to the complete program"],
-              ["Bonus", "1 Month Free Journal App upon completion"],
+              ["Bonus", "Premium Journal App access free for 1 month after you finish the beta"],
             ].map(([t, d]) => (
               <div key={t} className="bg-card rounded-xl border border-border p-5">
                 <p className="font-semibold text-foreground">{t}</p>

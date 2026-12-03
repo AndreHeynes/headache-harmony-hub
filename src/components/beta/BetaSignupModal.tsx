@@ -34,7 +34,7 @@ export const BetaSignupModal = ({ open, onOpenChange }: BetaSignupModalProps) =>
           <div>
             <p className="font-medium text-green-800 text-sm">Beta Tester Incentive</p>
             <p className="text-xs text-green-700">
-              1 month free premium access to My Headache Experience Journal App
+              Premium access to the My Headache Experience Journal App is free for 1 month after completion of the beta.
             </p>
           </div>
         </div>
