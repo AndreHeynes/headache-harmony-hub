@@ -11,4 +11,4 @@ Disallow: /phase-three
 Disallow: /phase-four
 Disallow: /admin
 
-Sitemap: https://www.recoverfromheadachereclaimyourlife.org/sitemap.xml
+Sitemap: https://recoverfromheadachereclaimyourlife.org/sitemap.xml
