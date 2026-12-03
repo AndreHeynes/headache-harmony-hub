@@ -96,6 +96,7 @@ const Index = () => (
       <section className="py-12">
         <div className="container mx-auto max-w-3xl px-4">
           <h2 className="text-2xl font-bold text-foreground mb-4">Who’s behind this?</h2>
+          <p className="font-semibold text-foreground mb-3">Physiotherapist · MPhsyio</p>
           <p className="text-muted-foreground mb-4">Created by a physiotherapist with over two decades of experience helping people manage headache and complex pain. The program brings clinical experience, movement and pain education into a structured daily routine.</p>
           <p className="text-muted-foreground mb-4">The beta is an opportunity to help improve the program. Your results are individual; participation is not a promise of headache relief.</p>
           <Button variant="outline" asChild><Link to="/story">Read the story behind the program <ArrowRight className="h-4 w-4 ml-2" /></Link></Button>
