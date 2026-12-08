@@ -1,8 +1,8 @@
 # Public website improvements
 
 ## Monitoring fixes
-- [ ] Verify and repair incoming tester access links on the public homepage.
-- [ ] Verify and align Phase 2 weekday labels and local start dates.
+- [x] Verify and repair incoming tester access links on the public homepage; real approved link reaches the dashboard and survives reload.
+- [x] Verify and align Phase 2 weekday labels and local start dates; signed-in Thursday/Friday selections and next-week dates checked.
 
 ## Public website
 

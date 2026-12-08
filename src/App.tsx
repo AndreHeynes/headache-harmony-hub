@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 import { Toaster } from "@/components/ui/toaster";
 import { BetaSessionProvider } from "@/contexts/BetaSessionContext";
+import { UserStatusProvider } from "@/contexts/UserStatusContext";
 import { BetaAccessGate } from "@/components/BetaAccessGate";
 import { SharedHeader } from "@/components/SharedHeader";
 import { BetaFeedbackForm } from "@/components/BetaFeedbackForm";
@@ -170,7 +171,9 @@ function App() {
   return (
     <BetaSessionProvider>
       <Router>
-        <AppContent />
+        <UserStatusProvider>
+          <AppContent />
+        </UserStatusProvider>
       </Router>
     </BetaSessionProvider>
   );

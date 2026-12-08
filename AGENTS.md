@@ -5,3 +5,4 @@
 - Offer email-for-later through a visitor-controlled mail draft containing public links only; never persist or email application health details as a draft.
 - Validate incoming beta tokens on public pages as well as protected pages so emailed homepage links establish tester access without gating ordinary visitors.
 - Derive Phase 2 weekday labels and selected-day dates from the same local start date through shared date helpers so program weeks stay aligned on any starting weekday.
+- Mount the shared user-progress provider above routed phase pages and guards so their progress hooks always have a context.
