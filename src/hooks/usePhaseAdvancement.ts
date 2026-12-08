@@ -3,6 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useUserStatus } from "@/hooks/useUserStatus";
 import { toast } from "sonner";
+import { getLocalStartDate } from "@/lib/programDates";
 
 const PHASE_1_QUESTIONNAIRES = ['hit-6', 'fht', 'psfs', 'mkq', 'midas', 'hsloc', 'psc', 'hses', 'hb'];
 const PHASE_2_TOTAL_DAYS = 77;
@@ -30,7 +31,7 @@ export const usePhaseAdvancement = () => {
 
       // Set phase_two_start_date when advancing to Phase 2
       if (newPhase === 2) {
-        upsertData.phase_two_start_date = new Date().toISOString().split('T')[0];
+        upsertData.phase_two_start_date = getLocalStartDate();
       }
 
       const { error } = await supabase

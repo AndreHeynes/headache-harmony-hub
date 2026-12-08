@@ -1,5 +1,11 @@
 # Public website improvements
 
+## Monitoring fixes
+- [ ] Verify and repair incoming tester access links on the public homepage.
+- [ ] Verify and align Phase 2 weekday labels and local start dates.
+
+## Public website
+
 - [x] Non-blocking cookie notice and hide the published Lovable badge.
 - [x] Clear free-beta offer, plain-language journey, visible commitments and take-home benefits.
 - [x] Standalone application, goals-first steps, diagnosis support, privacy and email-for-later option.

@@ -13,6 +13,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useUserStatus } from "@/hooks/useUserStatus";
 import { usePhaseAdvancement } from "@/hooks/usePhaseAdvancement";
+import { format } from "date-fns";
+import { getProgramDate } from "@/lib/programDates";
 
 const PhaseTwo = () => {
   const { toast } = useToast();
@@ -130,8 +132,7 @@ const PhaseTwo = () => {
   };
 
   const currentWeek = Math.ceil(currentDay / 7);
-  const dayOfWeek = ((currentDay - 1) % 7);
-  const dayNames = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  const selectedDate = getProgramDate(startDate, currentDay);
   const isReviewDay = currentDay % 7 === 0;
 
   return (
@@ -164,7 +165,7 @@ const PhaseTwo = () => {
       {/* Expanded Day Content */}
       <div className="flex flex-wrap justify-between items-center mb-4 gap-2">
         <h2 className="text-xl font-semibold text-foreground">
-          Day {currentDay} — {dayNames[dayOfWeek]}
+          Day {currentDay}{selectedDate && ` — ${format(selectedDate, "EEEE")}`}
           {isReviewDay && (
             <span className="ml-2 text-sm font-normal text-muted-foreground">(Week {currentWeek} Review)</span>
           )}

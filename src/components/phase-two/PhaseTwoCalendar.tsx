@@ -3,7 +3,8 @@ import { ChevronLeft, ChevronRight, Check, Circle, RotateCcw, CalendarDays } fro
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import { addDays, format } from "date-fns";
+import { format } from "date-fns";
+import { getProgramDate, getProgramWeekdays } from "@/lib/programDates";
 
 interface PhaseTwoCalendarProps {
   currentDay: number;
@@ -12,8 +13,6 @@ interface PhaseTwoCalendarProps {
   completedDays?: Set<number>;
   startDate?: string | null; // ISO date string e.g. "2026-04-06"
 }
-
-const DAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 const PhaseTwoCalendar: React.FC<PhaseTwoCalendarProps> = ({
   currentDay,
@@ -32,12 +31,8 @@ const PhaseTwoCalendar: React.FC<PhaseTwoCalendarProps> = ({
     setViewWeek(Math.ceil(currentDay / 7));
   }, [currentDay]);
 
-  const parsedStartDate = startDate ? new Date(startDate + "T00:00:00") : null;
-
-  const getDateForDay = (day: number): Date | null => {
-    if (!parsedStartDate) return null;
-    return addDays(parsedStartDate, day - 1);
-  };
+  const dayLabels = getProgramWeekdays(startDate);
+  const getDateForDay = (day: number) => getProgramDate(startDate, day);
 
   const weekStartDay = (viewWeek - 1) * 7 + 1;
   const weekDays = Array.from({ length: 7 }, (_, i) => weekStartDay + i).filter(
@@ -97,7 +92,7 @@ const PhaseTwoCalendar: React.FC<PhaseTwoCalendarProps> = ({
       <CardContent>
         {/* Day labels row */}
         <div className="grid grid-cols-7 gap-1 mb-1">
-          {DAY_LABELS.map((label) => (
+          {dayLabels.map((label) => (
             <div
               key={label}
               className="text-center text-xs font-medium text-muted-foreground py-1"

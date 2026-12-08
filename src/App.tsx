@@ -35,6 +35,7 @@ import Admin from "@/pages/Admin";
 import { BetaAdminGuard } from "@/components/compliance/BetaAdminGuard";
 import { useDataMigration } from "@/hooks/useDataMigration";
 import PhaseGuard from "@/components/compliance/PhaseGuard";
+import { shouldValidateBetaAccess } from "@/lib/betaAccessRouting";
 
 // Pages that have their own header
 const PAGES_WITH_OWN_HEADER = ['/', '/apply'];
@@ -161,7 +162,7 @@ function AppContent() {
     </div>
   );
 
-  if (isPublic) return content;
+  if (!shouldValidateBetaAccess(isPublic, location.search)) return content;
   return <BetaAccessGate signupUrl="/apply">{content}</BetaAccessGate>;
 }
 

@@ -3,3 +3,5 @@
 - Keep the public beta offer and completion reward in a shared landing module so the preview and application agree.
 - Keep public safety guidance in a shared component so both entry pages preserve medical boundaries without duplicating copy.
 - Offer email-for-later through a visitor-controlled mail draft containing public links only; never persist or email application health details as a draft.
+- Validate incoming beta tokens on public pages as well as protected pages so emailed homepage links establish tester access without gating ordinary visitors.
+- Derive Phase 2 weekday labels and selected-day dates from the same local start date through shared date helpers so program weeks stay aligned on any starting weekday.
