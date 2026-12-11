@@ -13,7 +13,8 @@ import GdprCompliance from "@/components/policy/GdprCompliance";
 
 const Policy = () => {
   const [selectedCountry, setSelectedCountry] = useState("US");
-  const [activeTab, setActiveTab] = useState("terms");
+  const requestedTab = new URLSearchParams(window.location.search).get("tab");
+  const [activeTab, setActiveTab] = useState(["terms", "privacy", "cookies"].includes(requestedTab ?? "") ? requestedTab! : "terms");
   const [showGdprTab, setShowGdprTab] = useState(false);
 
   useEffect(() => {

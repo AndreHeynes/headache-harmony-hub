@@ -39,6 +39,7 @@ import PhaseGuard from "@/components/compliance/PhaseGuard";
 import { shouldValidateBetaAccess } from "@/lib/betaAccessRouting";
 import { HelmetProvider } from "react-helmet-async";
 import RouteSeo from "@/components/seo/RouteSeo";
+import MetaPixel from "@/components/tracking/MetaPixel";
 
 // Pages that have their own header
 const PAGES_WITH_OWN_HEADER = ['/', '/apply'];
@@ -175,6 +176,7 @@ function App() {
       <BetaSessionProvider>
         <Router>
           <RouteSeo />
+          <MetaPixel />
           <UserStatusProvider>
             <AppContent />
           </UserStatusProvider>

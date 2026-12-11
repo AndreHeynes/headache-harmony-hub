@@ -15,6 +15,13 @@
       "when": 1796319863892,
       "tag": "0001_cap_beta_participants_at_70",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796995392517,
+      "tag": "0002_add_utm_to_beta_signups",
+      "breakpoints": true
     }
   ]
 }

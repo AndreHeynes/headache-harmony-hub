@@ -103,6 +103,11 @@ export type Database = {
           name: string
           status: string
           updated_at: string
+          utm_campaign: string | null
+          utm_content: string | null
+          utm_medium: string | null
+          utm_source: string | null
+          utm_term: string | null
         }
         ComputedFields: never
         Insert: {
@@ -122,6 +127,11 @@ export type Database = {
           name: string
           status?: string
           updated_at?: string
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          utm_term?: string | null
         }
         Update: {
           accepted_beta_terms?: boolean
@@ -140,6 +150,11 @@ export type Database = {
           name?: string
           status?: string
           updated_at?: string
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          utm_term?: string | null
         }
         Relationships: []
       }

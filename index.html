@@ -2,6 +2,70 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      (function () {
+        // One-time move of answers saved by the earlier cookie bar.
+        try {
+          var old = JSON.parse(localStorage.getItem("cookie-consent") || "null");
+          if (!old) return;
+          var at = Date.parse(localStorage.getItem("cookie-consent-date") || "") || Date.now();
+          [["analytics", "analytics"], ["marketing", "advertising"]].forEach(function (pair) {
+            var key = "cookie_consent_" + pair[1];
+            if (localStorage.getItem(key) === null) {
+              localStorage.setItem(key, JSON.stringify({ choice: old[pair[0]] === true ? "granted" : "denied", at: at }));
+            }
+          });
+        } catch (e) {}
+      })();
+      window.consentAskEverywhere = false;
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      var outsideConsentRegions = window.consentAskEverywhere === true ? "denied" : "granted";
+      gtag("consent", "default", {
+        analytics_storage: outsideConsentRegions,
+        ad_storage: outsideConsentRegions,
+        ad_user_data: outsideConsentRegions,
+        ad_personalization: outsideConsentRegions,
+      });
+      gtag("consent", "default", {
+        analytics_storage: "denied",
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        wait_for_update: 500,
+        region:
+          "AT,BE,BG,HR,CY,CZ,DK,EE,FI,FR,DE,GR,HU,IE,IT,LV,LT,LU,MT,NL,PL,PT,RO,SK,SI,ES,SE,IS,LI,NO,GB,CH,RE,GP,MQ,GF,YT,MF,AX,CA-QC".split(
+            ",",
+          ),
+      });
+      (function () {
+        var signals = {
+          analytics: ["analytics_storage"],
+          advertising: ["ad_storage", "ad_user_data", "ad_personalization"],
+        };
+        for (var purpose in signals) {
+          var choice = null;
+          try {
+            var saved = JSON.parse(localStorage.getItem("cookie_consent_" + purpose) || "null");
+            if (
+              saved &&
+              (saved.choice === "denied" || (saved.choice === "granted" && Date.now() - saved.at < 365 * 86400000))
+            ) {
+              choice = saved.choice;
+            }
+          } catch (e) {}
+          if (navigator.globalPrivacyControl === true) choice = "denied";
+          if (!choice) continue;
+          var update = {};
+          signals[purpose].forEach(function (signal) {
+            update[signal] = choice;
+          });
+          gtag("consent", "update", update);
+        }
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Recover from Headache, Reclaim Your Life | 12-Week Program</title>
     <meta name="description" content="A free, clinician-designed 12-week program of non-drug headache self-management. Learn the steps, build daily capacity and apply for the open beta." data-rh="true" />

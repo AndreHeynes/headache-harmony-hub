@@ -49,7 +49,7 @@ export const DataAccessControl = () => {
     setTimeout(() => {
       // In a real implementation, you would connect to your backend to delete the data
       // For this demo, we'll just clear localStorage
-      const keysToKeep = ["cookie-consent", "cookie-consent-date"]; // Keep consent settings
+      const keysToKeep = ["cookie-consent", "cookie-consent-date", "cookie_consent", "cookie_consent_analytics", "cookie_consent_advertising"]; // Keep consent settings
       
       // Get all keys from localStorage
       const allKeys = Object.keys(localStorage);

@@ -1,3 +1,4 @@
+import { getUtmFields } from "@/lib/attribution";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -76,6 +77,7 @@ export const BetaSignupForm = ({ onSuccess }: BetaSignupFormProps) => {
         accepted_beta_terms: values.acceptedBetaTerms,
         accepted_privacy_policy: values.acceptedPrivacyPolicy,
         accepted_feedback_commitment: values.acceptedFeedbackCommitment,
+        ...getUtmFields(),
       });
 
       if (error) {

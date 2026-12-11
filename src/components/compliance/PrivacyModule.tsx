@@ -5,18 +5,13 @@ import { Separator } from "@/components/ui/separator";
 import { DataAccessControl } from "./DataAccessControl";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
+import { OPEN_COOKIE_SETTINGS_EVENT } from "./CookieConsent";
 
 export const PrivacyModule = () => {
   const { toast } = useToast();
   
   const resetCookieConsent = () => {
-    localStorage.removeItem("cookie-consent");
-    localStorage.removeItem("cookie-consent-date");
-    
-    toast({
-      title: "Cookie Preferences Reset",
-      description: "You'll be asked for your cookie preferences next time you refresh the page."
-    });
+    window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS_EVENT));
   };
 
   const resetAgeVerification = () => {
