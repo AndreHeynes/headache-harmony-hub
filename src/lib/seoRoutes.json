@@ -1,0 +1,82 @@
+{
+  "siteUrl": "https://recoverfromheadachereclaimyourlife.org",
+  "siteName": "Recover & Reclaim",
+  "shareImage": "/og-image.png",
+  "privateTitle": "Recover & Reclaim — Program",
+  "publicRoutes": [
+    {
+      "path": "/",
+      "index": true,
+      "title": "Recover from Headache, Reclaim Your Life | 12-Week Program",
+      "description": "A free, clinician-designed 12-week program of non-drug headache self-management. Learn the steps, build daily capacity and apply for the open beta."
+    },
+    {
+      "path": "/apply",
+      "index": true,
+      "title": "Apply for the Free 12-Week Headache Program Beta",
+      "description": "Apply in three short steps for the free 12-week headache recovery beta. About 20 minutes a day, reviewed as it arrives, with a Journal Premium reward."
+    },
+    {
+      "path": "/about",
+      "index": true,
+      "title": "About the 12-Week Headache Program | Recover & Reclaim",
+      "description": "What Recover from Headache, Reclaim Your Life is, who it is for and how its four phases guide you from understanding your headaches to lasting self-care."
+    },
+    {
+      "path": "/learn-more",
+      "index": true,
+      "title": "How the 4-Phase Headache Program Works | Recover & Reclaim",
+      "description": "See how the program works week by week: education, guided exercises, progress questionnaires and a maintenance plan you keep using after the 12 weeks."
+    },
+    {
+      "path": "/story",
+      "index": true,
+      "title": "Our Story | Recover & Reclaim Headache Program",
+      "description": "Why a physiotherapist with over two decades of experience in complex pain built a movement-based program for people living with headache disorders."
+    },
+    {
+      "path": "/support",
+      "index": true,
+      "title": "Support & Help Centre | Recover & Reclaim",
+      "description": "Find answers about the 12-week headache program, your beta access, technical problems and safety guidance, or contact the Recover & Reclaim team."
+    },
+    {
+      "path": "/policy",
+      "index": true,
+      "title": "Privacy Policy & Terms of Use | Recover & Reclaim",
+      "description": "Read the Recover & Reclaim privacy policy, terms of use and medical disclaimer, including how your health information is handled during the beta."
+    },
+    {
+      "path": "/not-diagnosed",
+      "index": false,
+      "title": "Diagnosis Required | Recover & Reclaim",
+      "description": "This program needs a confirmed diagnosis of a primary headache disorder or a cervicogenic or jaw-related headache. See what to do before you apply."
+    },
+    {
+      "path": "/sign-in",
+      "index": false,
+      "title": "Sign In | Recover & Reclaim",
+      "description": "Sign in to your Recover & Reclaim account to continue your 12-week headache recovery program where you left off, on any phone, tablet or computer."
+    },
+    {
+      "path": "/register",
+      "index": false,
+      "title": "Create Your Account | Recover & Reclaim",
+      "description": "Create your Recover & Reclaim account once your beta application is approved, then start the first week of the 12-week headache recovery program."
+    }
+  ],
+  "disallow": [
+    "/sign-in",
+    "/register",
+    "/dashboard",
+    "/profile",
+    "/onboarding",
+    "/questionnaire",
+    "/phase-one",
+    "/phase-two",
+    "/phase-three",
+    "/phase-four",
+    "/admin",
+    "/pricing"
+  ]
+}

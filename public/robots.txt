@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
-
+Disallow: /sign-in
+Disallow: /register
 Disallow: /dashboard
 Disallow: /profile
 Disallow: /onboarding
@@ -10,5 +11,6 @@ Disallow: /phase-two
 Disallow: /phase-three
 Disallow: /phase-four
 Disallow: /admin
+Disallow: /pricing
 
 Sitemap: https://recoverfromheadachereclaimyourlife.org/sitemap.xml

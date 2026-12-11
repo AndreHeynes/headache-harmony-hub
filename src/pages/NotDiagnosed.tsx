@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 import PageLayout from "@/components/layout/PageLayout";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
@@ -6,16 +6,6 @@ import { useNavigate } from "react-router-dom";
 const NotDiagnosed: React.FC = () => {
   const navigate = useNavigate();
 
-  useEffect(() => {
-    document.title = "Diagnosis required – Headache Program";
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) {
-      meta.setAttribute(
-        "content",
-        "This program requires a confirmed diagnosis of a Primary Headache Disorder or specific secondary headaches (Cervicogenic or TMJ-related)."
-      );
-    }
-  }, []);
 
   return (
     <PageLayout>

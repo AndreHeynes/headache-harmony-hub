@@ -37,6 +37,8 @@ import { BetaAdminGuard } from "@/components/compliance/BetaAdminGuard";
 import { useDataMigration } from "@/hooks/useDataMigration";
 import PhaseGuard from "@/components/compliance/PhaseGuard";
 import { shouldValidateBetaAccess } from "@/lib/betaAccessRouting";
+import { HelmetProvider } from "react-helmet-async";
+import RouteSeo from "@/components/seo/RouteSeo";
 
 // Pages that have their own header
 const PAGES_WITH_OWN_HEADER = ['/', '/apply'];
@@ -169,13 +171,16 @@ function AppContent() {
 
 function App() {
   return (
-    <BetaSessionProvider>
-      <Router>
-        <UserStatusProvider>
-          <AppContent />
-        </UserStatusProvider>
-      </Router>
-    </BetaSessionProvider>
+    <HelmetProvider>
+      <BetaSessionProvider>
+        <Router>
+          <RouteSeo />
+          <UserStatusProvider>
+            <AppContent />
+          </UserStatusProvider>
+        </Router>
+      </BetaSessionProvider>
+    </HelmetProvider>
   );
 }
 

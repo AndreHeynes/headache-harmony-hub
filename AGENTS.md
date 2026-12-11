@@ -6,3 +6,4 @@
 - Validate incoming beta tokens on public pages as well as protected pages so emailed homepage links establish tester access without gating ordinary visitors.
 - Derive Phase 2 weekday labels and selected-day dates from the same local start date through shared date helpers so program weeks stay aligned on any starting weekday.
 - Mount the shared user-progress provider above routed phase pages and guards so their progress hooks always have a context.
+- Keep public page titles, descriptions, indexability and blocked paths in src/lib/seoRoutes.json; the head component and the generated sitemap.xml/robots.txt both read it, so never hand-edit those two files.
