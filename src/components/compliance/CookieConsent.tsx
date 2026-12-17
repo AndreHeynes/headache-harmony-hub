@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
-import { needsAnswer, onConsentChange, readChoice, saveChoices, type Purpose } from "@/lib/consent";
+import { isUnanswered, needsAnswer, onConsentChange, readChoice, saveChoices, type Purpose } from "@/lib/consent";
 
 const PURPOSES: Purpose[] = ["analytics", "advertising"];
 export const OPEN_COOKIE_SETTINGS_EVENT = "open-cookie-settings";
@@ -19,7 +19,8 @@ export const CookieConsent = () => {
   const gpc = globalPrivacyControl();
 
   const refresh = useCallback(() => {
-    void needsAnswer(PURPOSES).then(setBannerOpen);
+    // Advertising needs an explicit answer from every visitor, so the bar also shows outside the consent regions.
+    void needsAnswer(PURPOSES).then((needed) => setBannerOpen(needed || isUnanswered("advertising")));
   }, []);
 
   const openSettings = useCallback(() => {
@@ -50,7 +51,7 @@ export const CookieConsent = () => {
         <section aria-label="Cookie preferences" className="fixed bottom-0 inset-x-0 z-50 border-t border-border bg-background shadow-lg">
           <div className="container mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center gap-3">
             <p className="text-sm text-muted-foreground flex-1">
-              We count visits without identifying you. If you accept, we also measure clicks, and use cookies to see which of our adverts bring visitors to our public pages. This helps us improve the site and measure our advertising.{" "}
+              We count visits without identifying you. If you accept, we also measure clicks, and use cookies to see which of our adverts bring visitors to our information pages. This helps us improve the site and measure our advertising.{" "}
               <Link to="/policy?tab=cookies" className="text-primary underline">Privacy policy</Link>
             </p>
             <div className="flex flex-wrap gap-2 shrink-0">
@@ -91,7 +92,7 @@ export const CookieConsent = () => {
             <div className="flex items-start justify-between gap-4">
               <div>
                 <label htmlFor="cookie-advertising" className="font-medium block">Advertising, provided by Meta</label>
-                <p className="text-sm text-muted-foreground">Uses cookies on our public pages to show us which adverts bring visitors. It never runs inside the program.</p>
+                <p className="text-sm text-muted-foreground">Uses cookies on a few information pages to show us which adverts bring visitors. It never runs on the application form or inside the program.</p>
               </div>
               <Switch id="cookie-advertising" checked={!gpc && advertising} disabled={gpc} onCheckedChange={setAdvertising} />
             </div>

@@ -5,64 +5,95 @@ const store = new Map<string, string>();
 const g = globalThis as any;
 g.localStorage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v), removeItem: (k: string) => void store.delete(k) };
 g.window = g;
-g.location = { pathname: "/apply", search: "", hostname: "localhost" };
-g.document = { createElement: () => ({}), head: { appendChild: () => {} } };
+let reloads = 0;
+g.location = { pathname: "/about", search: "", hostname: "localhost", reload: () => void reloads++ };
+const replaced: string[] = [];
+g.history = { state: null, replaceState: (_s: unknown, _t: string, url: string) => void replaced.push(url) };
+g.document = { createElement: () => ({}), head: { appendChild: () => {} }, cookie: "" };
 // The region lookup fails here, which the consent rules treat as a consent region (EEA/UK behaviour).
 g.fetch = () => Promise.reject(new Error("offline"));
 
-const { APPLICATION_EVENT_ENABLED, isPixelPage, syncMetaPixel, trackConversion } = await import("../src/lib/metaPixel");
+const pixel = await import("../src/lib/metaPixel");
+const { isPixelPage, syncMetaPixel } = pixel;
 const answer = (choice: "granted" | "denied") => store.set("cookie_consent_advertising", JSON.stringify({ choice, at: Date.now() }));
 const tracked = (name: string) => (g.fbq?.queue ?? []).filter((call: unknown[]) => call[0] === "track" && call[1] === name);
 
 beforeEach(() => {
   store.clear();
-  g.location.pathname = "/apply";
-  g.location.search = "";
+  reloads = 0;
   if (g.fbq) g.fbq.queue.length = 0;
 });
 
+const allTracked = () => (g.fbq?.queue ?? []).filter((call: unknown[]) => call[0] === "track" || call[0] === "trackCustom");
+
 describe("Where the pixel may run", () => {
-  test("public marketing pages are allowed", () => {
-    for (const path of ["/", "/apply", "/about", "/learn-more", "/story", "/support", "/policy"]) expect(isPixelPage(path, "")).toBe(true);
+  test("information pages are allowed", () => {
+    for (const path of ["/about", "/learn-more", "/story", "/policy"]) expect(isPixelPage(path, "")).toBe(true);
+  });
+  test("pages with the application or contact form are never allowed", () => {
+    for (const path of ["/", "/apply", "/apply/", "/support", "/not-diagnosed"]) expect(isPixelPage(path, "")).toBe(false);
   });
   test("account and program pages are never allowed", () => {
-    for (const path of ["/dashboard", "/profile", "/onboarding", "/questionnaire/hit-6", "/phase-one", "/phase-two", "/phase-three", "/phase-four", "/admin", "/sign-in", "/register", "/not-diagnosed"]) expect(isPixelPage(path, "")).toBe(false);
+    for (const path of ["/dashboard", "/profile", "/onboarding", "/questionnaire/hit-6", "/phase-one", "/phase-two", "/phase-three", "/phase-four", "/admin", "/sign-in", "/register"]) expect(isPixelPage(path, "")).toBe(false);
   });
   test("an address carrying a tester access token is never allowed", () => {
-    expect(isPixelPage("/", "?token=abc")).toBe(false);
+    expect(isPixelPage("/about", "?token=abc")).toBe(false);
   });
 });
 
 describe("Consent rule", () => {
-  test("no pixel in a consent region before the visitor answers", async () => {
+  test("no pixel before the visitor answers, in any region", async () => {
+    await syncMetaPixel("/about", "");
+    g.fetch = () => Promise.resolve({ ok: true, text: () => Promise.resolve("h=localhost\nloc=US\n") });
+    await syncMetaPixel("/about", "");
+    expect(g.fbq).toBeUndefined();
+  });
+  test("a browser privacy signal overrides an earlier acceptance", async () => {
+    answer("granted");
+    g.navigator = { globalPrivacyControl: true };
+    await syncMetaPixel("/about", "");
+    g.navigator = {};
+    expect(g.fbq).toBeUndefined();
+  });
+  test("the application page never loads the pixel, even after acceptance", async () => {
+    answer("granted");
+    await syncMetaPixel("/apply", "");
     await syncMetaPixel("/", "");
     expect(g.fbq).toBeUndefined();
   });
-  test("a refusal sends nothing", async () => {
-    answer("denied");
-    expect(await trackConversion("SubmitApplication", { content_name: "program" }, "refused")).toBe(false);
-    expect(tracked("SubmitApplication")).toHaveLength(0);
-  });
-  test("after acceptance a public page sends one page view, a program page none", async () => {
+  test("after acceptance an information page sends one page view and nothing else", async () => {
     answer("granted");
-    await syncMetaPixel("/", "");
-    await syncMetaPixel("/", "");
-    await syncMetaPixel("/phase-one", "");
+    g.location.pathname = "/about";
+    g.location.search = "?utm_source=facebook&fbclid=abc";
+    await syncMetaPixel("/about", g.location.search);
+    g.location.search = "";
+    await syncMetaPixel("/about", "");
+    expect(replaced).toEqual(["/about"]);
     expect(tracked("PageView")).toHaveLength(1);
+    expect(allTracked()).toHaveLength(1);
+  });
+  test("moving on to the application or a program page reloads it without Meta", async () => {
+    await syncMetaPixel("/apply", "");
+    expect(reloads).toBe(1);
+    await syncMetaPixel("/phase-one", "");
+    expect(reloads).toBe(2);
+    expect(allTracked()).toHaveLength(0);
+  });
+  test("withdrawing consent on an information page stops sending", async () => {
+    answer("granted");
+    await syncMetaPixel("/story", "");
+    g.fbq.queue.length = 0;
+    answer("denied");
+    await syncMetaPixel("/story", "");
+    await syncMetaPixel("/learn-more", "");
+    expect(allTracked()).toHaveLength(0);
+    expect(g.fbq.queue.some((call: unknown[]) => call[0] === "consent" && call[1] === "revoke")).toBe(true);
   });
 });
 
 describe("Conversion events", () => {
-  test("an event fires once per success", async () => {
-    answer("granted");
-    expect(await trackConversion("SubmitApplication", { content_name: "program" }, "once")).toBe(true);
-    expect(await trackConversion("SubmitApplication", { content_name: "program" }, "once")).toBe(false);
-    const calls = tracked("SubmitApplication");
-    expect(calls).toHaveLength(1);
-    expect(calls[0][2]).toEqual({ content_name: "program" });
-  });
-  test("the application event is held by the owner's decision", () => {
-    expect(APPLICATION_EVENT_ENABLED).toBe(false);
+  test("the site has no way to send an application or any other conversion to Meta", () => {
+    expect(Object.keys(pixel).sort()).toEqual(["META_PIXEL_ID", "isPixelPage", "syncMetaPixel"]);
   });
 });
 

@@ -1,16 +1,15 @@
-import { canTrack } from "./consent";
+import { hasAccepted } from "./consent";
 
 export const META_PIXEL_ID = "1602278094825338";
 
 /**
- * Sending the application event is on hold: applying requires a diagnosed
- * headache, so the event would tell Meta about a health condition. Turn it on
- * only once the site owner has confirmed their Meta dataset allows it.
+ * Information pages only. Any page with the application form (home, /apply),
+ * the support contact form, or account and program content is left out: what
+ * visitors do there can reveal a health condition, so Meta must not load there.
+ * No conversion events are sent to Meta from anywhere on this site, and the
+ * pixel loads only after the visitor has explicitly accepted advertising.
  */
-export const APPLICATION_EVENT_ENABLED = false;
-
-/** The pixel runs on public marketing pages only, never on account or program pages. */
-const PIXEL_PATHS = ["/", "/apply", "/about", "/learn-more", "/story", "/support", "/policy"];
+const PIXEL_PATHS = ["/about", "/learn-more", "/story", "/policy"];
 
 type Fbq = ((...args: unknown[]) => void) & {
   callMethod?: (...args: unknown[]) => void;
@@ -28,7 +27,7 @@ declare global {
   }
 }
 
-/** Public marketing page, and no tester access token in the address. */
+/** Information page, and no tester access token in the address. */
 export function isPixelPage(pathname: string, search: string): boolean {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : "/";
   return PIXEL_PATHS.includes(path) && !new URLSearchParams(search).has("token");
@@ -37,7 +36,6 @@ export function isPixelPage(pathname: string, search: string): boolean {
 let sending = false;
 let lastPage: string | null = null;
 let latestSync = 0;
-const sentEvents = new Set<string>();
 
 function install(): Fbq {
   if (window.fbq) return window.fbq;
@@ -64,23 +62,48 @@ function install(): Fbq {
   return fbq;
 }
 
-async function allowed(pathname: string, search: string): Promise<boolean> {
-  return isPixelPage(pathname, search) && (await canTrack("advertising"));
+/** Meta reads the full address, so campaign labels, click IDs and fragments are removed before it loads. */
+function stripAddress(): void {
+  const { pathname, search, hash } = window.location;
+  if ((search || hash) && typeof window.history?.replaceState === "function") {
+    window.history.replaceState(window.history.state, "", pathname);
+  }
 }
 
-/** Call on every page change and consent change: sends a page view where permitted, stops sending elsewhere. */
+function clearMetaCookies(): void {
+  const parts = window.location.hostname.split(".");
+  const domains = ["", ...parts.map((_, i) => parts.slice(i).join(".")).filter((d) => d.includes("."))];
+  for (const name of ["_fbp", "_fbc"]) {
+    for (const domain of domains) {
+      document.cookie = `${name}=; Max-Age=0; path=/${domain ? `; domain=.${domain}` : ""}`;
+    }
+  }
+}
+
+/** Call on every page change and consent change: sends a page view where permitted, and removes Meta everywhere else. */
 export async function syncMetaPixel(pathname: string, search: string): Promise<void> {
   const sync = ++latestSync;
-  const ok = await allowed(pathname, search);
+  const onPixelPage = isPixelPage(pathname, search);
+  if (!onPixelPage && window.fbq) {
+    // The Meta library stays in memory once loaded, so an excluded page is
+    // reloaded to guarantee it is not present there at all.
+    window.fbq("consent", "revoke");
+    sending = false;
+    window.location.reload();
+    return;
+  }
+  const ok = onPixelPage && hasAccepted("advertising");
   if (sync !== latestSync) return;
   if (!ok) {
     lastPage = null;
     if (window.fbq && sending) {
       window.fbq("consent", "revoke");
       sending = false;
+      clearMetaCookies();
     }
     return;
   }
+  stripAddress();
   const fbq = install();
   if (!sending) {
     fbq("consent", "grant");
@@ -90,28 +113,4 @@ export async function syncMetaPixel(pathname: string, search: string): Promise<v
     lastPage = pathname;
     fbq("track", "PageView");
   }
-}
-
-/** Sends one conversion per event ID, and only where the pixel is permitted. */
-export async function trackConversion(
-  name: string,
-  params: Record<string, string>,
-  eventId: string,
-): Promise<boolean> {
-  if (sentEvents.has(eventId)) return false;
-  sentEvents.add(eventId);
-  if (!(await allowed(window.location.pathname, window.location.search))) return false;
-  const fbq = install();
-  if (!sending) {
-    fbq("consent", "grant");
-    sending = true;
-  }
-  fbq("track", name, params, { eventID: eventId });
-  return true;
-}
-
-/** Called once after an application has been saved successfully. */
-export function trackProgramApplication(eventId: string): void {
-  if (!APPLICATION_EVENT_ENABLED) return;
-  void trackConversion("SubmitApplication", { content_name: "program" }, eventId);
 }

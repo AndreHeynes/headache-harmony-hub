@@ -18,8 +18,9 @@
 - [x] Enforce the 70-participant cap in the database and show places filled on the public pages.
 - [ ] Undiagnosed visitor waitlist — awaiting destination.
 ## Advertising measurement
-- [x] Meta Pixel on public pages only, with the EEA/UK consent rule and cookie settings.
+- [x] Meta removed from the home page, /apply, support and all participant pages; application event code deleted (17 Dec 2026).
+- [x] Option B chosen: PageView only on About, How it works, Our story and Policy, after explicit acceptance from every visitor; address stripped before Meta loads.
+- [ ] Owner to confirm in Meta Events Manager that Automatic Advanced Matching is off and to follow the dataset review; site changes do not resolve the restriction.
 - [x] Save incoming UTM parameters with each application.
-- [x] `SubmitApplication` event — held at the owner's decision (health-condition signal); applications are counted in our own records.
 - [ ] Journal `CompleteRegistration` and main-site `content_name` changes — belong to the Journal and HeadacheRecovery projects; make them from those projects' chats.
 - [ ] Meta currently blocks pixel 1602278094825338 from sending any website events (its settings report "lockWebpage", reason "source_category") — the owner needs to review the data source category in Meta Events Manager; nothing reaches Meta from any of the three sites until then.

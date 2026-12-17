@@ -37,12 +37,13 @@ const CookiePolicy: React.FC<CookiePolicyProps> = ({ selectedCountry }) => {
       
       <h3 className="text-xl font-medium mb-3">4. Advertising Measurement (Meta)</h3>
       <p className="text-muted-foreground mb-4">
-        Our public pages (the home page, the application page and our information pages) use the Meta Pixel, provided by Meta Platforms. It sets cookies and tells Meta that a public page was visited, together with the page address, your IP address and browser details, so that we can measure and improve our advertising on Facebook and Instagram. Meta may also use this information as described in its own data policy.
+        A small number of our information pages (About, How it works, Our story and this policy page) use the Meta Pixel, provided by Meta Platforms. It sets cookies and tells Meta that one of those pages was visited, together with the page address, your IP address and browser details, so that we can measure our advertising on Facebook and Instagram. Meta may also use this information as described in its own data policy.
       </p>
       <ul className="list-disc pl-6 mb-4 text-muted-foreground">
-        <li>The pixel never runs on sign-in, account, questionnaire, exercise or other program pages.</li>
-        <li>We do not send Meta your name, email address, application answers or any information you enter in the program.</li>
-        <li>In the EU/EEA, the United Kingdom, Switzerland and Canada it runs only after you accept advertising cookies. Elsewhere it runs by default until you turn it off.</li>
+        <li>The pixel never runs on the home page, the application page, the support page, or on sign-in, account, questionnaire, exercise or other program pages.</li>
+        <li>We do not tell Meta whether you applied, and we do not send Meta your name, email address, application answers or any information you enter in the program.</li>
+        <li>Wherever you are, it runs only after you accept advertising cookies. Until then, and after a refusal, it is not loaded.</li>
+        <li>Before it loads we remove campaign labels and anything else after the page name from the address, so Meta receives the page address only.</li>
         <li>You can change your choice at any time with the "Cookie settings" button at the bottom of every page. A browser "Global Privacy Control" signal is treated as a refusal.</li>
       </ul>
       <p className="text-muted-foreground mb-4">

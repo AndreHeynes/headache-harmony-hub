@@ -11,7 +11,6 @@ import { cn } from "@/lib/utils";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { useBetaCapacity } from "@/hooks/useBetaCapacity";
 import { getUtmFields } from "@/lib/attribution";
-import { trackProgramApplication } from "@/lib/metaPixel";
 import { BETA_PARTICIPANT_LIMIT, PREVIEW_EMAIL_LINK } from "@/components/landing/betaOffer";
 
 const DIAGNOSES = [
@@ -70,7 +69,6 @@ export const CohortApplication = () => {
       return;
     }
     setDone(true);
-    trackProgramApplication(crypto.randomUUID());
     } catch {
       toast({ title: "Unable to send your application", description: "Please check your connection and try again. Your answers are still here.", variant: "destructive" });
     } finally {

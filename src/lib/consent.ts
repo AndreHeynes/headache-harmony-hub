@@ -100,6 +100,16 @@ export async function canTrack(purpose: Purpose): Promise<boolean> {
   return latest !== null ? latest === "granted" : !required;
 }
 
+/** True only when the visitor has actively accepted this purpose; a regional default never counts. */
+export function hasAccepted(purpose: Purpose): boolean {
+  return readChoice(purpose) === "granted";
+}
+
+/** True when the visitor has not yet given a current answer for this purpose, wherever they are. */
+export function isUnanswered(purpose: Purpose): boolean {
+  return !globalPrivacyControl() && (storedAnswer(purpose)?.stale ?? true);
+}
+
 export function applySignals(purpose: Purpose, choice: Choice) {
   if (!isPurpose(purpose)) return;
   if (globalPrivacyControl()) choice = "denied";
