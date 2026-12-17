@@ -33,6 +33,17 @@ export function isPixelPage(pathname: string, search: string): boolean {
   return PIXEL_PATHS.includes(path) && !new URLSearchParams(search).has("token");
 }
 
+/**
+ * Cookie bar wording for the current page. It must never say advertising
+ * measurement happens on a page where Meta is not allowed to load.
+ */
+export function cookieBarMessage(onPixelPage: boolean): string {
+  const base = "We count visits without identifying you. If you accept, we also measure clicks on this site so we can improve it.";
+  return onPixelPage
+    ? `${base} Accepting also allows Meta advertising cookies on this page, which show us which of our adverts bring visitors. They are used only on our About, How it works, Our story and Policy pages.`
+    : `${base} No advertising cookies or Meta tracking are used on this page. Accepting also allows Meta advertising cookies on four information pages only (About, How it works, Our story and Policy). Use Cookie settings to choose each one separately.`;
+}
+
 let sending = false;
 let lastPage: string | null = null;
 let latestSync = 0;

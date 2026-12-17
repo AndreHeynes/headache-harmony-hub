@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
+import { cookieBarMessage, isPixelPage } from "@/lib/metaPixel";
 import { isUnanswered, needsAnswer, onConsentChange, readChoice, saveChoices, type Purpose } from "@/lib/consent";
 
 const PURPOSES: Purpose[] = ["analytics", "advertising"];
@@ -17,6 +18,7 @@ export const CookieConsent = () => {
   const [analytics, setAnalytics] = useState(false);
   const [advertising, setAdvertising] = useState(false);
   const gpc = globalPrivacyControl();
+  const { pathname, search } = useLocation();
 
   const refresh = useCallback(() => {
     // Advertising needs an explicit answer from every visitor, so the bar also shows outside the consent regions.
@@ -51,8 +53,8 @@ export const CookieConsent = () => {
         <section aria-label="Cookie preferences" className="fixed bottom-0 inset-x-0 z-50 border-t border-border bg-background shadow-lg">
           <div className="container mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center gap-3">
             <p className="text-sm text-muted-foreground flex-1">
-              We count visits without identifying you. If you accept, we also measure clicks, and use cookies to see which of our adverts bring visitors to our information pages. This helps us improve the site and measure our advertising.{" "}
-              <Link to="/policy?tab=cookies" className="text-primary underline">Privacy policy</Link>
+              {cookieBarMessage(isPixelPage(pathname, search))}{" "}
+              <Link to="/policy?tab=cookies" className="text-primary underline">Cookie policy</Link>
             </p>
             <div className="flex flex-wrap gap-2 shrink-0">
               <Button size="sm" variant="outline" onClick={() => choose(false, false)}>Reject all</Button>
@@ -109,7 +111,7 @@ export const CookieConsent = () => {
         </DialogContent>
       </Dialog>
 
-      {bannerOpen && <div aria-hidden="true" className="h-32 md:h-20" />}
+      {bannerOpen && <div aria-hidden="true" className="h-44 md:h-24" />}
       <Button size="sm" variant="outline" onClick={openSettings} className="m-4 text-xs">
         Cookie settings
       </Button>

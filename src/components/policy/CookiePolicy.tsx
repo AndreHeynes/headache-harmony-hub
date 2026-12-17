@@ -27,7 +27,7 @@ const CookiePolicy: React.FC<CookiePolicyProps> = ({ selectedCountry }) => {
         <li>Remembering your preferences and settings</li>
         <li>Authentication and security</li>
         <li>Analyzing site traffic and usage</li>
-        <li>Personalized advertising</li>
+        <li>Measuring our advertising, on a few information pages only and only if you accept (see section 4)</li>
       </ul>
       
       <h3 className="text-xl font-medium mb-3">3. Controlling Cookies</h3>

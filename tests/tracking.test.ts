@@ -93,7 +93,7 @@ describe("Consent rule", () => {
 
 describe("Conversion events", () => {
   test("the site has no way to send an application or any other conversion to Meta", () => {
-    expect(Object.keys(pixel).sort()).toEqual(["META_PIXEL_ID", "isPixelPage", "syncMetaPixel"]);
+    expect(Object.keys(pixel).sort()).toEqual(["META_PIXEL_ID", "cookieBarMessage", "isPixelPage", "syncMetaPixel"]);
   });
 });
 
@@ -103,5 +103,21 @@ describe("UTM parameters", () => {
   });
   test("a link without UTMs stores nothing", () => {
     expect(readUtmParams("?token=abc")).toEqual({});
+  });
+});
+
+describe("Cookie bar wording", () => {
+  test("pages without Meta never say advertising is measured there", () => {
+    for (const path of ["/", "/apply", "/support", "/sign-in", "/dashboard", "/phase-one"]) {
+      const text = pixel.cookieBarMessage(isPixelPage(path, ""));
+      expect(text).toContain("No advertising cookies or Meta tracking are used on this page");
+      expect(text).not.toContain("on this page, which show us");
+    }
+  });
+
+  test("information pages name Meta advertising cookies before acceptance", () => {
+    for (const path of ["/about", "/learn-more", "/story", "/policy"]) {
+      expect(pixel.cookieBarMessage(isPixelPage(path, ""))).toContain("Meta advertising cookies on this page");
+    }
   });
 });
