@@ -20,7 +20,7 @@
 
 ## Application journey review
 - [x] Confirm the counter source: approved applications only; the live aggregate is 0 of 70, not submitted applications.
-- [ ] Counter wording or visibility — awaiting the owner's choice; no change made.
+- [x] Counter wording — keep “0 of 70 places filled”; only approved applications increase it.
 - [x] Repair the overview-to-application handoff, open at the application heading and remove phone animation overflow.
 - [x] Clarify review, no guaranteed acceptance, approval by email and no immediate next action; remove the unsupported response-time promise.
 - [x] Verify direct and overview campaign values with pending test submissions; no application-start records or Meta/approval/email calls; QA rows removed.
