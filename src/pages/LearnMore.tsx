@@ -37,7 +37,7 @@ const LearnMore = () => {
       </header>
 
       {/* Main Content */}
-      <main className="pt-16">
+      <main className="pt-16 overflow-x-hidden">
         <div className="container mx-auto px-4 py-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -187,10 +187,10 @@ const LearnMore = () => {
             {/* CTA Section */}
             <div className="text-center">
               <Button
-                onClick={() => navigate("/dashboard")}
+                onClick={() => navigate("/apply")}
                 className="px-8 py-6 font-medium rounded-lg transition-all shadow-lg hover:shadow-xl mb-4"
               >
-                Get Started
+                Apply for the free beta
               </Button>
             </div>
           </motion.div>

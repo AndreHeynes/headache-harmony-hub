@@ -81,7 +81,10 @@ export const CohortApplication = () => {
       <div ref={containerRef} className="text-center py-10 scroll-mt-24" role="status">
         <CheckCircle className="h-14 w-14 text-primary mx-auto mb-4" />
         <h3 className="text-2xl font-semibold text-foreground mb-2">Application received</h3>
-        <p className="text-muted-foreground">Thank you, {name.trim().split(" ")[0]}. Your application will be reviewed. If accepted, we'll email your personal access link — usually within a few days.</p>
+        <div className="space-y-3 text-muted-foreground">
+          <p>Thank you, {name.trim().split(" ")[0]}. Your application has been submitted for review. Submitting does not mean you have been accepted or guarantee a place.</p>
+          <p>If approved, we'll email your personal access link. You do not need to do anything else right now.</p>
+        </div>
       </div>
     );
   }
@@ -171,6 +174,7 @@ export const CohortApplication = () => {
             <div><Label htmlFor="apply-agreement" className="leading-relaxed">I understand this is self-management, not emergency or medical treatment. I agree to take part in the 12-week beta, share feedback, and accept the beta terms and privacy policy.</Label><p className="mt-2"><Link to="/policy?tab=terms" className="text-primary underline">Read the terms</Link> · <Link to="/policy" className="text-primary underline">Read the privacy policy</Link></p></div>
           </div>
           <p className="text-xs text-muted-foreground">Your application is used to review your suitability and contact you about beta participation. See our privacy policy for how your information is handled.</p>
+          <p className="text-sm text-muted-foreground">Submitting is not acceptance. Applications are reviewed, and approved applicants receive a personal access link by email.</p>
           <div className="flex gap-2">
             <Button type="button" variant="outline" disabled={busy} onClick={() => setStep(2)}>Back</Button>
             <Button type="submit" className="flex-1" disabled={busy || name.trim().length < 2 || !emailOk || !agree}>

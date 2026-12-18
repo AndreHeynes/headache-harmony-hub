@@ -1,9 +1,11 @@
 import { beforeEach, describe, expect, test } from "bun:test";
-import { readUtmParams } from "../src/lib/attribution";
+import { captureUtm, getUtmFields, readUtmParams } from "../src/lib/attribution";
 
 const store = new Map<string, string>();
+const session = new Map<string, string>();
 const g = globalThis as any;
 g.localStorage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v), removeItem: (k: string) => void store.delete(k) };
+g.sessionStorage = { getItem: (k: string) => session.get(k) ?? null, setItem: (k: string, v: string) => void session.set(k, v), removeItem: (k: string) => void session.delete(k) };
 g.window = g;
 let reloads = 0;
 g.location = { pathname: "/about", search: "", hostname: "localhost", reload: () => void reloads++ };
@@ -20,6 +22,7 @@ const tracked = (name: string) => (g.fbq?.queue ?? []).filter((call: unknown[]) 
 
 beforeEach(() => {
   store.clear();
+  session.clear();
   reloads = 0;
   if (g.fbq) g.fbq.queue.length = 0;
 });
@@ -103,6 +106,28 @@ describe("UTM parameters", () => {
   });
   test("a link without UTMs stores nothing", () => {
     expect(readUtmParams("?token=abc")).toEqual({});
+  });
+  test("campaign values survive the overview to application navigation", () => {
+    g.location.search = "?utm_source=landing&utm_medium=overview&utm_campaign=beta&utm_term=program&utm_content=main_cta";
+    captureUtm();
+    g.location.search = "";
+    expect(getUtmFields()).toEqual({
+      utm_source: "landing",
+      utm_medium: "overview",
+      utm_campaign: "beta",
+      utm_term: "program",
+      utm_content: "main_cta",
+    });
+  });
+  test("a directly tagged application supplies its values without stored attribution", () => {
+    g.location.search = "?utm_source=landing&utm_medium=cta&utm_campaign=beta";
+    expect(getUtmFields()).toEqual({ utm_source: "landing", utm_medium: "cta", utm_campaign: "beta" });
+  });
+  test("an unrelated later address does not replace the original campaign", () => {
+    g.location.search = "?utm_source=landing&utm_campaign=beta";
+    captureUtm();
+    g.location.search = "?token=not-a-campaign";
+    expect(getUtmFields()).toEqual({ utm_source: "landing", utm_campaign: "beta" });
   });
 });
 

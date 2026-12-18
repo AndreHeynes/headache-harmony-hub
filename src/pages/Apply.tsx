@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import MainHeader from "@/components/layout/MainHeader";
 import Footer from "@/components/layout/Footer";
 import { CohortApplication } from "@/components/landing/CohortApplication";
@@ -7,7 +8,12 @@ import { BetaCapacityNote } from "@/components/landing/BetaCapacityNote";
 import { Button } from "@/components/ui/button";
 import { Mail } from "lucide-react";
 
-const Apply = () => (
+const Apply = () => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  return (
   <div className="min-h-screen bg-background">
     <MainHeader />
     <main className="pt-24 pb-16 container mx-auto px-4 max-w-xl">
@@ -28,5 +34,6 @@ const Apply = () => (
     <PublicSafety />
     <Footer />
   </div>
-);
+  );
+};
 export default Apply;

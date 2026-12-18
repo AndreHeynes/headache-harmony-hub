@@ -17,6 +17,15 @@
 - [x] Cohort capacity — limit of 70 participants; no waitlist (none exists).
 - [x] Enforce the 70-participant cap in the database and show places filled on the public pages.
 - [ ] Undiagnosed visitor waitlist — awaiting destination.
+
+## Application journey review
+- [x] Confirm the counter source: approved applications only; the live aggregate is 0 of 70, not submitted applications.
+- [ ] Counter wording or visibility — awaiting the owner's choice; no change made.
+- [x] Repair the overview-to-application handoff, open at the application heading and remove phone animation overflow.
+- [x] Clarify review, no guaranteed acceptance, approval by email and no immediate next action; remove the unsupported response-time promise.
+- [x] Verify direct and overview campaign values with pending test submissions; no application-start records or Meta/approval/email calls; QA rows removed.
+- [ ] Rejection notifications — the current admin rejection changes status only and sends no email; any communication change needs owner approval.
+
 ## Advertising measurement
 - [x] Meta removed from the home page, /apply, support and all participant pages; application event code deleted (17 Dec 2026).
 - [x] Option B chosen: PageView only on About, How it works, Our story and Policy, after explicit acceptance from every visitor; address stripped before Meta loads.
